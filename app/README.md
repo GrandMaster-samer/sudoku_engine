@@ -3,6 +3,9 @@
 Flutter Sudoku game built on the `sudoku_engine` package one folder up.
 Styling follows [DESIGN.md](DESIGN.md) (Notion style, from awesome-design-md).
 
+**Play online:** https://grandmaster-samer.github.io/sudoku_engine/
+On a phone, use the browser's "Add to Home Screen" to get an app icon.
+
 ## Run it
 
 ```

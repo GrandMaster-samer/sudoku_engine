@@ -3,6 +3,9 @@
 Pure-Dart 9x9 Sudoku engine for a Flutter game with friend challenges.
 No Flutter dependency, so it runs on Android, iOS, desktop, and web.
 
+**Play it in your browser (works on phones):** https://grandmaster-samer.github.io/sudoku_engine/
+The Flutter app lives in [`app/`](app/README.md). Every push to `main` runs the tests and redeploys the web version.
+
 ## Usage
 
 ```dart

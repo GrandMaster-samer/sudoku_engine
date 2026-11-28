@@ -1,0 +1,59 @@
+# Builds the Flutter web app and publishes it to GitHub Pages on every push to main.
+# Tests must pass first, so a broken build never replaces the live game.
+name: Deploy web app to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      - name: Engine tests
+        run: |
+          dart pub get
+          dart test
+
+      - name: App tests
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter test
+
+      - name: Build web
+        working-directory: app
+        # Pages serves the site under /<repo-name>/, so the base href must match.
+        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
